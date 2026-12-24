@@ -3,6 +3,7 @@ import { AuthProvider } from './AuthContext.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import AppShell from './components/AppShell.jsx';
 import Login from './pages/Login.jsx';
+import Readings from './pages/Readings.jsx';
 import Signup from './pages/Signup.jsx';
 
 function Placeholder({ title, description }) {
@@ -33,15 +34,7 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
               <Route path="/" element={<Navigate to="/readings" replace />} />
-              <Route
-                path="/readings"
-                element={
-                  <Placeholder
-                    title="Readings"
-                    description="Your daily blood glucose check-ins will live here."
-                  />
-                }
-              />
+              <Route path="/readings" element={<Readings />} />
               <Route
                 path="/reports"
                 element={
