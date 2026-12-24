@@ -1,6 +1,7 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import authRouter from './routes/auth.js';
+import readingsRouter from './routes/readings.js';
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/readings', readingsRouter);
 
 app.use((req, res) => {
   res.status(404).json({ errors: { route: 'Route not found' } });
