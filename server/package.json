@@ -1,0 +1,27 @@
+{
+  "name": "sweety-server",
+  "version": "1.0.0",
+  "description": "Sweety blood glucose tracker API",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "node --watch src/index.js",
+    "db:setup": "node scripts/setup-db.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "private": "true"
+}
