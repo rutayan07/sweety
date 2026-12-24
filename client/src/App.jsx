@@ -4,24 +4,8 @@ import ProtectedRoute from './ProtectedRoute.jsx';
 import AppShell from './components/AppShell.jsx';
 import Login from './pages/Login.jsx';
 import Readings from './pages/Readings.jsx';
+import Reports from './pages/Reports.jsx';
 import Signup from './pages/Signup.jsx';
-
-function Placeholder({ title, description }) {
-  return (
-    <section className="page">
-      <header className="page-head">
-        <div>
-          <p className="eyebrow">Sweety</p>
-          <h1>{title}</h1>
-          <p className="page-intro">{description}</p>
-        </div>
-      </header>
-      <div className="placeholder-panel">
-        <p>This screen is on its way.</p>
-      </div>
-    </section>
-  );
-}
 
 export default function App() {
   return (
@@ -35,15 +19,7 @@ export default function App() {
             <Route element={<AppShell />}>
               <Route path="/" element={<Navigate to="/readings" replace />} />
               <Route path="/readings" element={<Readings />} />
-              <Route
-                path="/reports"
-                element={
-                  <Placeholder
-                    title="Reports"
-                    description="Simple summaries of your readings will live here."
-                  />
-                }
-              />
+              <Route path="/reports" element={<Reports />} />
             </Route>
           </Route>
 

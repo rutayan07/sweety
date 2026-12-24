@@ -34,10 +34,37 @@ export function formatDateMedium(value) {
   }).format(parseDateString(value));
 }
 
-export function formatDayMonth(value) {
-  return new Intl.DateTimeFormat('en-GB', {
+export function formatRangeLong(from, to) {
+  if (from === to) {
+    return formatDateLong(from);
+  }
+
+  const fromDate = parseDateString(from);
+  const toDate = parseDateString(to);
+  const sameYear = from.slice(0, 4) === to.slice(0, 4);
+  const sameMonth = sameYear && from.slice(5, 7) === to.slice(5, 7);
+
+  if (sameMonth) {
+    const monthYear = new Intl.DateTimeFormat('en-GB', {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(toDate);
+    return `${fromDate.getUTCDate()} – ${toDate.getUTCDate()} ${monthYear}`;
+  }
+
+  const fromLabel = new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
     month: 'long',
+    ...(sameYear ? {} : { year: 'numeric' }),
     timeZone: 'UTC',
-  }).format(parseDateString(value));
+  }).format(fromDate);
+  const toLabel = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(toDate);
+
+  return `${fromLabel} – ${toLabel}`;
 }
